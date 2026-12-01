@@ -8,7 +8,7 @@
 </head>
 <body>
     <main>
-        <h1>Conversor de Moeda</h1>
+        <h1>Conversor de Dinheiro</h1>
 
         <?php
             $din = $_GET["dinheiro"];
