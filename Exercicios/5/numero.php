@@ -19,7 +19,7 @@
 
             echo "<ul><li>Parte inteira do número: <strong>$int</strong><li>"
         ?>
-        <button onCliclk="javascript:history.go(-1)">
+        <button onClick="javascript:window.location.href='index.html'">
             Voltar
         </button>
     </main>
