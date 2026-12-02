@@ -17,8 +17,8 @@
             $int = (int) $num;
             $dou = $num-$int;
 
-            echo "<ul><li>Parte inteira do número: <strong>$".number_format($int, 0, ",", ".")."</strong>.<li>";
-            echo "<li>A parte fracionária do número: <strong>".number_format($dou, 3, ",", ".")."</strong>.<li><ul>";
+            echo "<ul><li>Parte inteira do número: <strong>". number_format($int, 0, ",", "."). "</strong></li>";
+            echo "<li>A parte fracionária do número: <strong>".number_format($dou, 3, ",", ".")."</strong></li></ul>";
         ?>
         <button onClick="javascript:window.location.href='index.html'">
             Voltar
