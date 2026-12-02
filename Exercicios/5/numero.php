@@ -15,9 +15,10 @@
             echo "<p>Analisando o número <strong>". number_format($num, 3, ",", ".") ."</strong>.</p>";
 
             $int = (int) $num;
-            //$dou = ;
+            $dou = $num-$int;
 
-            echo "<ul><li>Parte inteira do número: <strong>$int</strong><li>"
+            echo "<ul><li>Parte inteira do número: <strong>$".number_format($int, 0, ",", ".")."</strong><li>.";
+            echo "<li>A parte fracionária do número: <strong>".number_format($dou, 3, ",", ".")."</strong><li><ul>.";
         ?>
         <button onClick="javascript:window.location.href='index.html'">
             Voltar
