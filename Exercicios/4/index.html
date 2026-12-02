@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Moeda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section>
+        <form action="calc.php" method="get">
+            <h1>Conversor de Moeda</h1>
+
+            <label for="iddinheiro">Quanto você tem em R$?</label>
+
+            <input
+                type="number"
+                name="dinheiro"
+                id="iddinheiro"
+                step="any"
+                min="0"
+                required>
+
+            <input type="submit" value="Converter">
+        </form>
+    </section>
+</body>
+</html>
