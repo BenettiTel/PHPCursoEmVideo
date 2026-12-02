@@ -11,7 +11,11 @@
         
         $dados = json_decode(file_get_contents($url), true);
 
-        var_dump($dados)
+        var_dump($dados);
+
+        $cotação = $dados["value"][0]["cotacaoCompra"];
+
+        echo "Cotação atual de: $cotação";
     ?>
 </body>
 </html>
