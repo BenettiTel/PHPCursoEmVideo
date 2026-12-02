@@ -12,8 +12,16 @@
         <h1>Analisador de número real</h1>
         <?php 
             $num = $_POST['n'] ?? 0;
-            echo "<p>Analisando o número $num </p>"
+            echo "<p>Analisando o número <strong>". number_format($num, 3, ",", ".") ."</strong>.</p>";
+
+            $int = (int) $num;
+            //$dou = ;
+
+            echo "<ul><li>Parte inteira do número: <strong>$int</strong><li>"
         ?>
+        <button onCliclk="javascript:history.go(-1)">
+            Voltar
+        </button>
     </main>
 </body>
 </html>
