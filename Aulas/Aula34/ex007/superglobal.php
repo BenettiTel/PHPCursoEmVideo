@@ -17,7 +17,7 @@
                 var_dump($_POST);
             ?>
         </pre>
-        <button onclick="window.location.href='../../../index.php'">
+        <button onclick="window.location.href='index.php'">
             Voltar
         </button>
     </main>
