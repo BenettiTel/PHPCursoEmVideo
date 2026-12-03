@@ -29,6 +29,9 @@
 
                 echo "<h1>Superglobal SESSION</h1>";
                 var_dump($_SESSION);
+
+                echo "<h1>Superglobal SERVER</h1>";
+                var_dump($_SERVER);
             ?>
         </pre>
         <button onclick="window.location.href='form.html'">
