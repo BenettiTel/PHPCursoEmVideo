@@ -14,6 +14,9 @@
                 var_dump($_GET);
             ?>
         </pre>
+        <button onclick="window.location.href='../../../index.php'">
+            Voltar
+        </button>
     </main>
 </body>
 </html>
