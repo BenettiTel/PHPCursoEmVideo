@@ -15,6 +15,10 @@
             echo "O valor gerado foi: $numero";
         ?>
         <input type="button" value="Gerar" onclick="location.reload()">
+                <br>
+        <button onclick="window.location.href='../../../index.php'">
+            Voltar
+        </button>
     </section>
 </body>
 </html>
