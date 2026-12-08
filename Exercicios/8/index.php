@@ -31,7 +31,7 @@
             if($num !== null){
                 echo "Número digitado: <strong>" . number_format($num, 3, ",", ".") ."</strong>";
                 echo "√$num=$qua<br>";
-                echo "∛$num=$qua";
+                echo "∛$num=$cub";
             }
         ?>
     </section>
