@@ -30,7 +30,7 @@
         <?php
             if($num !== null){
                 echo "√$num=$qua<br>";
-                echo "∛$num=$qua";
+                echo "∛$num=$cub";
             }
         ?>
     </section>
