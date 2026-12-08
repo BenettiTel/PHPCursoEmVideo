@@ -8,7 +8,7 @@
 </head>
 <body>
     <?php 
-        $num = $_GET['num'];
+        $num = $_GET['num']??null;
         $qua = sqrt($num);
     ?>
     <main>
@@ -27,7 +27,9 @@
     <section>
         <h2>Resultado:</h2>
         <?php
-            echo "raiz quadrada de $num = $qua";
+            if($num !== null){
+                echo "raiz quadrada de $num = $qua";
+            }
         ?>
     </section>
 </body>
