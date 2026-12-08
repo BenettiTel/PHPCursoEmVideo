@@ -25,8 +25,6 @@
         <h2>Resultado:</h2>
         <?php
             if ($sal !== null) {
-                //echo "$sal dá " . intdiv($sal, $min) . " salários mínimos + " . $sal % $min . " reais";
-
                 echo "Um salário de " . number_format($sal, 2 , ",", ".") . " equivale a: <br>";
                 if($sal <= $min){     
                     $porcmin = ($sal/$min)*100;
