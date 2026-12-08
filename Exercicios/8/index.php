@@ -29,7 +29,7 @@
         <h2>Resultado:</h2>
         <?php
             if($num !== null){
-                echo "Número digitado: <strong>" . number_format($num, 3, ",", ".") ."</strong>";
+                echo "Número digitado: <strong>" . number_format($num, 3, ",", ".") ."</strong><br>";
                 echo "√$num=$qua<br>";
                 echo "∛$num=$cub";
             }
