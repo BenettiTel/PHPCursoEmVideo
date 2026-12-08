@@ -12,6 +12,7 @@
         $valor2 = $_GET['v2']??0;
     ?>
     <main>
+        <h1>Soma de valores</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="v1">Valor 1</label>
             <input type="number" name="v1" id="v1" value="<?= $valor1?>">
@@ -21,5 +22,13 @@
             <input type="submit" value="Somar">
         </form>
     </main>
+    <section>
+        <h2>Resultado:</h2>
+        <?php
+            $soma = $valor1 + $valor2;
+            print "A soma é $soma";
+        ?>
+
+    </section>
 </body>
 </html>
