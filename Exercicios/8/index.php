@@ -9,8 +9,8 @@
 <body>
     <?php 
         $num = $_GET['num']??null;
-        $qua = sqrt($num);
-        $cub = pow($num, 1/3);
+        $qua = number_format(sqrt($num), 3, ",", ".");
+        $cub = number_format(pow($num, 1/3), 3, ",", ".");
     ?>
     <main>
         <h1>Informe um npumero</h1>
@@ -29,6 +29,7 @@
         <h2>Resultado:</h2>
         <?php
             if($num !== null){
+                echo "Número digitado: <strong>" . number_format($num, 3, ",", ".") ."</strong>";
                 echo "√$num=$qua<br>";
                 echo "∛$num=$qua";
             }
