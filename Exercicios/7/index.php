@@ -20,6 +20,10 @@
 
             <input type="submit" value="Calcular">
         </form>
+        <br>
+        <button onclick="window.location.href='../../../index.php'">
+            Voltar
+        </button>
     </main>
     <section>
         <h2>Resultado:</h2>

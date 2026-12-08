@@ -19,8 +19,13 @@
             <label for="v2">Divisor</label>
             <input type="number" name="v2" id="v2" value="<?= $valor2?>">
 
-            <input type="submit" value="Somar">
+            <input type="submit" value="Dividir">
         </form>
+        
+        <br>
+        <button onclick="window.location.href='../../../index.php'">
+            Voltar
+        </button>
     </main>
     <section>
         <h2>Estrutura da Divisão</h2>
