@@ -13,9 +13,10 @@
     ?>
     <main>
         <h1>Informe seu salário</h1>
+        <h2>Salário mínimo atual: R$ 1.621,00</h2>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="sak">Salário (R$)</label>
-            <input type="number" name="sal" id="sal">
+            <input type="number" name="sal" id="sal" step="any">
 
             <input type="submit" value="Calcular">
         </form>
@@ -26,10 +27,13 @@
             if ($sal !== null) {
                 //echo "$sal dá " . intdiv($sal, $min) . " salários mínimos + " . $sal % $min . " reais";
 
-                echo "Um salário de " . $sal . " equivale a: <br>";
+                echo "Um salário de " . number_format($sal, 2 , ",", ".") . " equivale a: <br>";
                 if($sal <= $min){     
                     $porcmin = ($sal/$min)*100;
-                    echo number_format($porcmin, 2) ."% de um salário mínimo, faltando R$".$min-$sal . " para chegar ao salário mínimo";
+                    echo number_format($porcmin, 2, ",", ".") . "% de um salário mínimo, faltando R$". number_format($min-$sal, 2, ",", ".") . " para chegar ao salário mínimo";
+                }
+                else{
+                    echo intdiv($sal, $min) . " salários mínimos + R$" . $sal % $min;
                 }
             }
         ?>
