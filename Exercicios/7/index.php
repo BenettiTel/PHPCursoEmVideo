@@ -8,7 +8,7 @@
 </head>
 <body>
     <?php 
-        $sal = $_GET['sal'];
+        $sal = $_GET['sal']??null;
         $min = 1621;
     ?>
     <main>
@@ -21,9 +21,17 @@
         </form>
     </main>
     <section>
-        <?php 
-            $quant = $sal / $min;
-            echo "isso da $quant salarios mínimos"
+        <h2>Resultado:</h2>
+        <?php
+            if ($sal !== null) {
+                //echo "$sal dá " . intdiv($sal, $min) . " salários mínimos + " . $sal % $min . " reais";
+
+                echo "Um salário de " . $sal . " equivale a: <br>";
+                if($sal <= $min){     
+                    $porcmin = ($sal/$min)*100;
+                    echo number_format($porcmin, 2) ."% de um salário mínimo, faltando R$".$min-$sal . " para chegar ao salário mínimo";
+                }
+            }
         ?>
     </section>
 </body>
