@@ -10,6 +10,7 @@
     <?php 
         $num = $_GET['num']??null;
         $qua = sqrt($num);
+        $cub = pow($num, 1/3);
     ?>
     <main>
         <h1>Informe um npumero</h1>
@@ -28,7 +29,8 @@
         <h2>Resultado:</h2>
         <?php
             if($num !== null){
-                echo "raiz quadrada de $num = $qua";
+                echo "√$num=$qua<br>";
+                echo "∛$num=$qua";
             }
         ?>
     </section>
