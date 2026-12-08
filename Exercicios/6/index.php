@@ -8,8 +8,8 @@
 </head>
 <body>
     <?php 
-        $valor1 = $_GET['v1']??0;
-        $valor2 = $_GET['v2']??0;
+        $valor1 = $_GET['v1']??null;
+        $valor2 = $_GET['v2']??null;
     ?>
     <main>
         <h1>Divisão de valores</h1>
@@ -23,12 +23,36 @@
         </form>
     </main>
     <section>
-        <h2>Resultado:</h2>
-        <?php
-            $div = $valor1 / $valor2;
-            print "A soma é $div";
-        ?>
+        <h2>Estrutura da Divisão</h2>
 
+        <?php
+        if ($valor1 !== null && $valor2 !== null) {
+
+            if ($valor2 != 0) {
+
+                $quociente = intdiv($valor1, $valor2);
+                $resto = $valor1 % $valor2;
+
+                echo "
+                <table>
+                    <tr>
+                        <td>$valor1</td>
+                        <td rowspan='2' class='barra'>$valor2</td>
+                    </tr>
+                    <tr>
+                        <td>$resto</td>
+                        <td>$quociente</td>
+                    </tr>
+                </table>
+                ";
+
+            } else {
+
+                echo '<p>O divisor não pode ser zero.</p>';
+
+            }
+        }
+        ?>
     </section>
 </body>
 </html>
