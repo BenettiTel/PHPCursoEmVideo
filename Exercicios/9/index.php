@@ -9,7 +9,7 @@
 <body>
     <?php 
         $v1 = $_GET['v1']??null;
-        $p1 = $_GET['vp']??null;
+        $p1 = $_GET['p1']??null;
         $v2 = $_GET['v2']??null;
         $p2 = $_GET['p2']??null;
     ?>
