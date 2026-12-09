@@ -8,10 +8,12 @@
 </head>
 <body>
     <?php 
-        $v1 = $_GET['v1']??null;
-        $p1 = $_GET['p1']??null;
-        $v2 = $_GET['v2']??null;
-        $p2 = $_GET['p2']??null;
+        $v1 = number_format($_GET['v1']??null, 3, ",", ".");
+        $p1 = number_format($_GET['p1']??null, 3, ",", ".");
+        $v2 = number_format($_GET['v2']??null, 3, ",", ".");
+        $p2 = number_format($_GET['p2']??null, 3, ",", ".");
+
+        $med = ($v1 + $v2)/2;
     ?>
     <main>
         <h1>Médias Aritméticas</h1>
@@ -35,7 +37,8 @@
         <h2>Calculo das médias:</h2>
         <?php
             if($v1 && $p1 && $v2 && $p2 !== null){
-                echo "ola";
+                echo "Valores informados: $v1 e $v2:";
+                echo "<ul><li>A <strong>média artimética simples</strong>: $med</li></ul>"
             }
             else {
                 echo "Informe todas as informações.";
