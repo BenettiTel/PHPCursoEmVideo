@@ -12,8 +12,6 @@
         $p1 = number_format($_GET['p1']??null, 3, ",", ".");
         $v2 = number_format($_GET['v2']??null, 3, ",", ".");
         $p2 = number_format($_GET['p2']??null, 3, ",", ".");
-
-        $med = ($v1 + $v2)/2;
     ?>
     <main>
         <h1>Médias Aritméticas</h1>
@@ -37,6 +35,8 @@
         <h2>Calculo das médias:</h2>
         <?php
             if($v1 && $p1 && $v2 && $p2 !== null){
+                $med = ($v1 + $v2)/2;
+
                 echo "Valores informados: $v1 e $v2:";
                 echo "<ul><li>A <strong>média artimética simples</strong>: $med</li></ul>";
             }
