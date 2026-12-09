@@ -14,7 +14,23 @@
         <h1>Reajuste de preço</h1>
 
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
-            
+            <label for="pre">Preço R$:</label>
+            <input type="number" name="pre" id="pre" step="any">
+
+            <label for="perc">
+                Percentual do reajuste (<span id="valorPerc">20</span>%):
+            </label>
+
+            <input
+                type="range"
+                name="perc"
+                id="perc"
+                min="0"
+                max="100"
+                value="20"
+                oninput="valorPerc.innerText = this.value">
+
+            <input type="submit" value="Calcular">
         </form>
 
         <br>
