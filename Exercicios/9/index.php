@@ -37,6 +37,9 @@
             if($v1 && $p1 && $v2 && $p2 !== null){
                 echo "ola";
             }
+            else {
+                echo "Informe todas as informações.";
+            }
         ?>
     </section>
 </body>
