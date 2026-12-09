@@ -17,13 +17,13 @@
         <h1>Médias Aritméticas</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="v1">1º Valor</label>
-            <input type="number" name="v1" id="v1">
+            <input type="number" name="v1" id="v1" step="any">
             <label for="p1">1º Peso</label>
-            <input type="number" name="p1" id="p1">
+            <input type="number" name="p1" id="p1" step="any">
             <label for="v2">2º Valor</label>
-            <input type="number" name="v2" id="v2">
+            <input type="number" name="v2" id="v2" step="any">
             <label for="p2">2º Peso</label>
-            <input type="number" name="p2" id="p2">
+            <input type="number" name="p2" id="p2" step="any">
             <input type="submit" value="Calcular">
         </form>
         <br>
@@ -35,8 +35,14 @@
         <h2>Calculo das médias:</h2>
         <?php
             if ($v1 !== null && $p1 !== null && $v2 !== null && $p2 !== null){
+                $med = ($v1+$v2)/2;
+                $medP = ($v1*$p1+$v2*$p2)/($p1+$p2);
+
                 echo "Valores informados: ".number_format($v1,3,",",".")." e ".number_format($v2,3,",",".").":";
-                echo "<ul><li>A <strong>média artimética simples</strong>: " . number_format((($v1+$v2)/2), 3, ",", ".") . "</li></ul>";
+
+                echo "<ul><li>A <strong>média artimética simples</strong>: " . number_format($med, 3, ",", ".") . "</li></ul>";
+
+                echo "<ul><li>A <strong>média artimética ponderada</strong>: " . number_format($medP, 3, ",", ".") . "</li></ul>";
             }
             else {
                 echo "Informe todas as informações.";
