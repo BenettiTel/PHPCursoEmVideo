@@ -34,7 +34,9 @@
     <section>
         <h2>Calculo das médias:</h2>
         <?php
-            echo "$v1, $p1, $v2, $p2,";
+            if($v1 && $p1 && $v2 && $p2 !== null){
+                echo "ola";
+            }
         ?>
     </section>
 </body>
