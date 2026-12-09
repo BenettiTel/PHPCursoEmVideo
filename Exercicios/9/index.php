@@ -8,7 +8,10 @@
 </head>
 <body>
     <?php 
-    
+        $v1 = $_GET['v1']??null;
+        $p1 = $_GET['vp']??null;
+        $v2 = $_GET['v2']??null;
+        $p2 = $_GET['p2']??null;
     ?>
     <main>
         <h1>Médias Aritméticas</h1>
@@ -31,7 +34,7 @@
     <section>
         <h2>Calculo das médias:</h2>
         <?php
-
+            echo "$v1, $p1, $v2, $p2,";
         ?>
     </section>
 </body>
