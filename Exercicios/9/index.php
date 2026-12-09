@@ -38,7 +38,7 @@
         <?php
             if($v1 && $p1 && $v2 && $p2 !== null){
                 echo "Valores informados: $v1 e $v2:";
-                echo "<ul><li>A <strong>média artimética simples</strong>: $med</li></ul>"
+                echo "<ul><li>A <strong>média artimética simples</strong>: $med</li></ul>";
             }
             else {
                 echo "Informe todas as informações.";
