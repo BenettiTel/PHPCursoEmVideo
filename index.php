@@ -85,6 +85,7 @@
             <li><a href="Exercicios/6/index.php">Exercício 06</a></li>
             <li><a href="Exercicios/7/index.php">Exercício 07</a></li>
             <li><a href="Exercicios/8/index.php">Exercício 08</a></li>
+            <li><a href="Exercicios/9/index.php">Exercício 09</a></li>
         </ul>
     </section>
     <footer>
