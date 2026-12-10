@@ -8,7 +8,7 @@
 </head>
 <body>
     <?php
-    
+        $perc = $_GET['perc'];
     ?>
     <main>
         <h1>Reajuste de preço</h1>
@@ -17,18 +17,8 @@
             <label for="pre">Preço R$:</label>
             <input type="number" name="pre" id="pre" step="any">
 
-            <label for="perc">
-                Percentual do reajuste (<span id="valorPerc">20</span>%):
-            </label>
-
-            <input
-                type="range"
-                name="perc"
-                id="perc"
-                min="0"
-                max="100"
-                value="20"
-                oninput="valorPerc.innerText = this.value">
+            <label for="perc">Percentual do reajuste (<span id="valorPerc">20</span>%):</label>
+            <input type="range" name="perc" id="perc"min="0" max="100" value="20" oninput="valorPerc.innerText = this.value">
 
             <input type="submit" value="Calcular">
         </form>
@@ -41,7 +31,7 @@
     <section>
         <h1>Resultado:</h1>
         <?php
-
+            echo $perc
         ?>
     </section>
 </body>
