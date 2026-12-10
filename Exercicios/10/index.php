@@ -20,7 +20,7 @@
             <label for="nasc">Ano de nascimento:</label>
             <input type="number" name="nasc" id="nasc" value="<?= $nasc ?>" required>
             <label for="ano">Calcular idade baseado no ano (Ano atual do sistema: <?= date("Y") ?>):</label>
-            <input type="number" name="ano" id="ano" value="<?= date("Y") ?>">
+            <input type="number" name="ano" id="ano" value="<?= $ano ?>">
             <input type="submit" value="Calcular Idade">
         </form>
 
@@ -32,19 +32,21 @@
     <section>
         <h2>Resultado</h2>
         <?php
-        if($nasc<=$ano){
-            if($ano == date("Y")){
-                echo "Nascidos em $nasc tem $idade anos em $ano";
-            }
-            elseif($ano > date("Y")){
-                echo "Nascidos em $nasc terão $idade anos em $ano";
-            }   
+        if($nasc !== null){
+            if($nasc<=$ano){
+                if($ano == date("Y")){
+                    echo "Nascidos em $nasc tem $idade anos em $ano";
+                }
+                elseif($ano > date("Y")){
+                    echo "Nascidos em $nasc terão $idade anos em $ano";
+                }   
+                else{
+                    echo "Nascidos em $nasc tiveram $idade anos em $ano";
+                }    
+            }     
             else{
-                echo "Nascidos em $nasc tiveram $idade anos em $ano";
-            }    
-        }     
-        else{
-            echo "Dados inválidos";
+                echo "Dados inválidos";
+            }
         }
         ?>
     </section>
