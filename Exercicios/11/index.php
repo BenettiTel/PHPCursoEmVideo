@@ -8,8 +8,8 @@
 </head>
 <body>
     <?php
-        $perc = $_GET['perc']??0;
-        $pre = $_GET['pre']??0;
+        $perc = (float) ($_GET['perc'] ?? 0);
+        $pre = (float) ($_GET['pre'] ?? 0);
     ?>
     <main>
         <h1>Reajuste de preço</h1>
@@ -32,11 +32,20 @@
     <section>
         <h1>Resultado:</h1>
         <?php
-            if($perc !== 0 && $pre !== 0){
-                echo "O valor era de " . number_format($pre, 2, ",", ".") . ", com o reajuste de $perc% o preço passa a custar: <br>";
-            }
-            else{
-                echo "informe valores válidos";
+            if ($perc <= 0 || $pre <= 0) {
+
+                echo "Informe valores válidos";
+
+            } else {
+
+                $novoPreco = $pre + ($pre * $perc / 100);
+
+                echo "O valor era de R$ "
+                    . number_format($pre, 2, ",", ".")
+                    . ", com o reajuste de $perc% o preço passa a custar <strong>R$ "
+                    . number_format($novoPreco, 2, ",", ".")
+                    . "</strong>.";
+
             }
         ?>
     </section>
