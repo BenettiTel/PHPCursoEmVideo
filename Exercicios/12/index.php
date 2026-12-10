@@ -14,7 +14,7 @@
         <h1>Calculadora de tempo</h1>
 
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
-            <label for="seg"></label>
+            <label for="seg">Informe os segundos:</label>
             <input type="number" name="seg" id="seg">
 
             <input type="submit" value="Calcular">
