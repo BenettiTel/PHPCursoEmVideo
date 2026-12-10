@@ -32,12 +32,29 @@
                 echo "Informe um número válido!";
             }
             else{
-                echo "Os <strong>$seg</strong> segundo digitados totalizam em:";
-                echo "<br><ul><li>X semanas</li>";
-                echo "<br><li>X dias</li>";
-                echo "<br><li>X horas</li>";
-                echo "<br><li>X minutos</li>";
-                echo "<br><li>X segundos</li></ul>";
+                $semanas = intdiv($seg, 604800);
+                $resto = $seg % 604800;
+
+                $dias = intdiv($resto, 86400);
+                $resto = $resto % 86400;
+
+                $horas = intdiv($resto, 3600);
+                $resto = $resto % 3600;
+
+                $minutos = intdiv($resto, 60);
+                $resto = $resto % 60;
+
+                $segundos = $resto;
+
+                echo "Os <strong>" . number_format($seg, 0, ",", ".") . "</strong> segundos digitados totalizam em:";
+
+                echo "<ul>";
+                echo "<li>$semanas semanas</li>";
+                echo "<li>$dias dias</li>";
+                echo "<li>$horas horas</li>";
+                echo "<li>$minutos minutos</li>";
+                echo "<li>$segundos segundos</li>";
+                echo "</ul>";
             }
         ?>
     </section>
