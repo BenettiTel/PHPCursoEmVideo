@@ -51,7 +51,7 @@
     </section>
     <script>
         function mudaValor(){
-            p.innerText = reaj.value;
+            p.innerText = perc.value;
         }
     </script>
 </body>
