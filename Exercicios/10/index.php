@@ -7,11 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php 
+        $ano = $_GET['ano'] ?? date("Y");
+        $nasc = $_GET['nasc'] ?? null;
+
+        $idade = $ano - $nasc;
+    ?>
+
     <main>
         <h1>Calculo de idade</h1>
         <form action="<?= $_SERVER['PHP_SELF'] ?>" method="get">
             <label for="nasc">Ano de nascimento:</label>
-            <input type="number" name="nasc" id="nasc" required>
+            <input type="number" name="nasc" id="nasc" value="<?= $nasc ?>" required>
             <label for="ano">Calcular idade baseado no ano (Ano atual do sistema: <?= date("Y") ?>):</label>
             <input type="number" name="ano" id="ano" value="<?= date("Y") ?>">
             <input type="submit" value="Calcular Idade">
@@ -24,8 +31,21 @@
     </main>
     <section>
         <h2>Resultado</h2>
-        <?php 
-        
+        <?php
+        if($nasc<=$ano){
+            if($ano == date("Y")){
+                echo "Nascidos em $nasc tem $idade anos em $ano";
+            }
+            elseif($ano > date("Y")){
+                echo "Nascidos em $nasc terão $idade anos em $ano";
+            }   
+            else{
+                echo "Nascidos em $nasc tiveram $idade anos em $ano";
+            }    
+        }     
+        else{
+            echo "Dados inválidos";
+        }
         ?>
     </section>
 </body>
