@@ -8,22 +8,22 @@
 </head>
 <body>
     <?php 
-        $p1 = $_GET['p1']??null;
-        $v1 = $_GET['v1']??null;
-        $v2 = $_GET['v2']??null;
-        $p2 = $_GET['p2']??null;
+        $p1 = $_GET['p1']??'';
+        $v1 = $_GET['v1']??'';
+        $v2 = $_GET['v2']??'';
+        $p2 = $_GET['p2']??'';
     ?>
     <main>
         <h1>Médias Aritméticas</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="v1">1º Valor</label>
-            <input type="number" name="v1" id="v1" step="any">
+            <input type="number" name="v1" id="v1" step="any" value="<?= $v1 ?>" required>
             <label for="p1">1º Peso</label>
-            <input type="number" name="p1" id="p1" step="any">
+            <input type="number" name="p1" id="p1" step="any" value="<?= $p1 ?>" required>
             <label for="v2">2º Valor</label>
-            <input type="number" name="v2" id="v2" step="any">
+            <input type="number" name="v2" id="v2" step="any" value="<?= $v2 ?>" required>
             <label for="p2">2º Peso</label>
-            <input type="number" name="p2" id="p2" step="any">
+            <input type="number" name="p2" id="p2" step="any" value="<?= $p2 ?>" required>
             <input type="submit" value="Calcular">
         </form>
         <br>
