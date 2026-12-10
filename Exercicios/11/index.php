@@ -16,10 +16,10 @@
 
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="pre">Preço R$:</label>
-            <input type="number" name="pre" id="pre" step="any">
+            <input type="number" name="pre" id="pre" step="any" required>
 
-            <label for="perc">Percentual do reajuste (<span id="valorPerc">0</span>%):</label>
-            <input type="range" name="perc" id="perc"min="0" max="100" value="0" oninput="valorPerc.innerText = this.value">
+            <label for="perc">Percentual do reajuste (<span id="p">0</span>%):</label>
+            <input type="range" name="perc" id="perc"min="0" max="100" value="0" oninput="mudaValor()">
 
             <input type="submit" value="Calcular">
         </form>
@@ -49,5 +49,10 @@
             }
         ?>
     </section>
+    <script>
+        function mudaValor(){
+            p.innerText = reaj.value;
+        }
+    </script>
 </body>
 </html>
