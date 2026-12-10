@@ -50,6 +50,7 @@
         ?>
     </section>
     <script>
+        mudaValor()
         function mudaValor(){
             p.innerText = perc.value;
         }
