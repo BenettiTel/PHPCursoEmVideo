@@ -32,7 +32,12 @@
                 echo "Informe um número válido!";
             }
             else{
-                echo "Os $seg segundo digitados totalizam em:";
+                echo "Os <strong>$seg</strong> segundo digitados totalizam em:";
+                echo "<br><ul><li>X semanas</li>";
+                echo "<br><li>X dias</li>";
+                echo "<br><li>X horas</li>";
+                echo "<br><li>X minutos</li>";
+                echo "<br><li>X segundos</li></ul>";
             }
         ?>
     </section>
