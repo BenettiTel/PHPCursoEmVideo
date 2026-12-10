@@ -8,7 +8,8 @@
 </head>
 <body>
     <?php
-        $perc = $_GET['perc']??0;
+        $perc = $_GET['perc']??null;
+        $pre = $_GET['pre']??null;
     ?>
     <main>
         <h1>Reajuste de preço</h1>
@@ -31,7 +32,12 @@
     <section>
         <h1>Resultado:</h1>
         <?php
-            echo $perc
+            if($perc !== null & $pre !==null){
+                echo "percentual: $perc, preço: $pre";
+            }
+            else{
+                echo "informe valores válidos";
+            }
         ?>
     </section>
 </body>
