@@ -8,16 +8,16 @@
 </head>
 <body>
     <?php 
-    
+        $saque = $_GET['din'] ?? 0;
     ?>
 
     <main>
         <h1>Saque de dinheiro</h1>
         <form action="<?= $_SERVER['PHP_SELF'] ?>" method="get">
             <label for="din">Valor a sacar (R$):</label>
-            <input type="number" name="" id="">
+            <input type="number" name="din" id="din" required step="any">
 
-            <textarea name="msg" id="msg">Notas disponíveis para saque: <strong>R$100, R$10 e R$5</strong></textarea>
+            <p>Notas disponíveis para saque: <strong>R$100, R$10 e R$5</strong></p>
 
             <input type="submit" value="Sacar">
         </form>
@@ -29,7 +29,14 @@
     </main>
 
     <section>
-
+        <?php 
+            if($saque <= 0){
+                echo "<h1>ERRO!</h1><br><p>Informe um valor válido</p>";
+            }
+            else{
+                echo "<h1>OK</h1>";
+            }
+        ?>
     </section>
 </body>
 </html>
