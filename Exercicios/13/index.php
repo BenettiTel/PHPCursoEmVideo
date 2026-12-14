@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercício 13</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        img.nota{
+            height: 70px;
+            margin: 5px;
+        }
+    </style>
 </head>
 <body>
     <?php 
@@ -71,13 +77,21 @@
 
                 echo "Notas para o valor de $saque";
                 echo "<ul>";
-                echo "<li>$tot100 × <img src='imagens/100-reais.jpg' alt='Nota de 100 class='nota''></li>";
-                echo "<li>$tot50 × <img src='imagens/50-reais.jpg' alt='Nota de 50 class='nota''></li>";
-                echo "<li>$tot20 × <img src='imagens/20-reais.jpg' alt='Nota de 20 class='nota''></li>";
-                echo "<li>$tot10 × <img src='imagens/10-reais.jpg' alt='Nota de 10 class='nota''></li>";
-                echo "<li>$tot5 × <img src='imagens/5-reais.jpg' alt='Nota de 5 class='nota''></li>";
-                echo "<li>$tot2 × <img src='imagens/2-reais.jpg' alt='Nota de 2 class='nota''></li>";
-                echo "<li>$tot1 × <img src='imagens/1-real.jpg' alt='Moeda de 1 class='nota''></li>";
+
+                echo "<li>$tot100 × <img src='imagens/100-reais.jpg' alt='Nota de 100' class='nota'></li>";
+
+                echo "<li>$tot50 × <img src='imagens/50-reais.jpg' alt='Nota de 50' class='nota'></li>";
+
+                echo "<li>$tot20 × <img src='imagens/20-reais.jpg' alt='Nota de 20' class='nota'></li>";
+
+                echo "<li>$tot10 × <img src='imagens/10-reais.jpg' alt='Nota de 10' class='nota'></li>";
+
+                echo "<li>$tot5 × <img src='imagens/5-reais.jpg' alt='Nota de 5' class='nota'></li>";
+
+                echo "<li>$tot2 × <img src='imagens/2-reais.jpg' alt='Nota de 2' class='nota'></li>";
+
+                echo "<li>$tot1 × <img src='imagens/1-real.jpg' alt='Moeda de 1' class='nota'></li>";
+
                 echo "</ul>";
             }
         ?>
