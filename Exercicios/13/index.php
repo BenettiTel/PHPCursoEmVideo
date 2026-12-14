@@ -15,7 +15,7 @@
         <h1>Saque de dinheiro</h1>
         <form action="<?= $_SERVER['PHP_SELF'] ?>" method="get">
             <label for="din">Valor a sacar (R$):</label>
-            <input type="number" name="din" id="din" required step="any">
+            <input type="number" name="din" id="din" required step="any" value="<?= $saque ?>">
 
             <p>Notas disponíveis para saque: <strong>R$100, R$10 e R$5</strong></p>
 
@@ -34,11 +34,39 @@
                 echo "<h1>ERRO!</h1><br><p>Informe um valor válido</p>";
             }
             else{
+                $resto = $saque;
+
+                $tot100 = floor($resto / 100);
+                $resto %= 100;
+
+                $tot50 = floor($resto / 50);
+                $resto %= 50;
+
+                $tot20 = floor($resto / 20);
+                $resto %= 20;
+
+                $tot10 = floor($resto / 10);
+                $resto %= 10;
+
+                $tot5 = floor($resto / 5);
+                $resto %= 5;
+
+                $tot2 = floor($resto / 2);
+                $resto %= 2;
+
+                $tot1 = floor($resto / 1);
+                $resto %= 1;
+
+
                 echo "Notas para o valor de $saque";
                 echo "<ul>";
-                echo "<li> notas de R\$100</li>";
-                echo "<li> notas de R\$10</li>";
-                echo "<li> notas de R\$5</li>";
+                echo "<li>$tot100 notas de R\$100</li>";
+                echo "<li>$tot50 notas de R\$50</li>";
+                echo "<li>$tot20 notas de R\$20</li>";
+                echo "<li>$tot10 notas de R\$10</li>";
+                echo "<li>$tot5 notas de R\$5</li>";
+                echo "<li>$tot2 notas de R\$2</li>";
+                echo "<li>$tot1 notas de R\$1</li>";
                 echo "</ul>";
             }
         ?>
