@@ -15,9 +15,20 @@
         <h1>Saque de dinheiro</h1>
         <form action="<?= $_SERVER['PHP_SELF'] ?>" method="get">
             <label for="din">Valor a sacar (R$):</label>
-            <input type="number" name="din" id="din" required step="any" value="<?= $saque ?>">
+            <input type="number" name="din" id="din" required value="<?= $saque ?>">
 
-            <p>Notas disponíveis para saque: <strong>R$100, R$10 e R$5</strong></p>
+            <p>Notas e moedas disponíveis para saque:<br></p>
+            <table>
+                <tr>
+                    <td>R$100</td>
+                    <td>R$50</td>
+                    <td>R$20</td>
+                    <td>R$10</td>
+                    <td>R$5</td>
+                    <td>R$2</td>
+                    <td>R$1</td>
+                </tr>
+            </table>
 
             <input type="submit" value="Sacar">
         </form>
