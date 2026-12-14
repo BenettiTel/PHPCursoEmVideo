@@ -66,7 +66,7 @@
                 echo "<li>$tot10 notas de R\$10</li>";
                 echo "<li>$tot5 notas de R\$5</li>";
                 echo "<li>$tot2 notas de R\$2</li>";
-                echo "<li>$tot1 notas de R\$1</li>";
+                echo "<li>$tot1 moedas de R\$1</li>";
                 echo "</ul>";
             }
         ?>
