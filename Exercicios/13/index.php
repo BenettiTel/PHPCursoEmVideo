@@ -71,13 +71,13 @@
 
                 echo "Notas para o valor de $saque";
                 echo "<ul>";
-                echo "<li>$tot100 notas de R\$100</li>";
-                echo "<li>$tot50 notas de R\$50</li>";
-                echo "<li>$tot20 notas de R\$20</li>";
-                echo "<li>$tot10 notas de R\$10</li>";
-                echo "<li>$tot5 notas de R\$5</li>";
-                echo "<li>$tot2 notas de R\$2</li>";
-                echo "<li>$tot1 moedas de R\$1</li>";
+                echo "<li><img src='imagens/100-reais.jpg' alt='Nota de 100'> $tot100</li>";
+                echo "<li><img src='imagens/50-reais.jpg' alt='Nota de 50'> $tot50</li>";
+                echo "<li><img src='imagens/20-reais.jpg' alt='Nota de 20'> $tot20</li>";
+                echo "<li><img src='imagens/10-reais.jpg' alt='Nota de 10'> $tot10</li>";
+                echo "<li><img src='imagens/5-reais.jpg' alt='Nota de 5'> $tot5</li>";
+                echo "<li><img src='imagens/2-reais.jpg' alt='Nota de 2'> $tot2</li>";
+                echo "<li><img src='imagens/1-reais.jpg' alt='Nota de 1'> $tot1</li>";
                 echo "</ul>";
             }
         ?>
