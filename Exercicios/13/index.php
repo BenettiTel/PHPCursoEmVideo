@@ -34,7 +34,12 @@
                 echo "<h1>ERRO!</h1><br><p>Informe um valor válido</p>";
             }
             else{
-                echo "<h1>OK</h1>";
+                echo "Notas para o valor de $saque";
+                echo "<ul>";
+                echo "<li> notas de R\$100</li>";
+                echo "<li> notas de R\$10</li>";
+                echo "<li> notas de R\$5</li>";
+                echo "</ul>";
             }
         ?>
     </section>
