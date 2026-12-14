@@ -71,13 +71,13 @@
 
                 echo "Notas para o valor de $saque";
                 echo "<ul>";
-                echo "<li>$tot100 × <img src='imagens/100-reais.jpg' alt='Nota de 100'></li>";
-                echo "<li>$tot50 × <img src='imagens/50-reais.jpg' alt='Nota de 50'></li>";
-                echo "<li>$tot20 × <img src='imagens/20-reais.jpg' alt='Nota de 20'></li>";
-                echo "<li>$tot10 × <img src='imagens/10-reais.jpg' alt='Nota de 10'></li>";
-                echo "<li>$tot5 × <img src='imagens/5-reais.jpg' alt='Nota de 5'></li>";
-                echo "<li>$tot2 × <img src='imagens/2-reais.jpg' alt='Nota de 2'></li>";
-                echo "<li>$tot1 × <img src='imagens/1-reais.jpg' alt='Nota de 1'></li>";
+                echo "<li>$tot100 × <img src='imagens/100-reais.jpg' alt='Nota de 100 class='nota''></li>";
+                echo "<li>$tot50 × <img src='imagens/50-reais.jpg' alt='Nota de 50 class='nota''></li>";
+                echo "<li>$tot20 × <img src='imagens/20-reais.jpg' alt='Nota de 20 class='nota''></li>";
+                echo "<li>$tot10 × <img src='imagens/10-reais.jpg' alt='Nota de 10 class='nota''></li>";
+                echo "<li>$tot5 × <img src='imagens/5-reais.jpg' alt='Nota de 5 class='nota''></li>";
+                echo "<li>$tot2 × <img src='imagens/2-reais.jpg' alt='Nota de 2 class='nota''></li>";
+                echo "<li>$tot1 × <img src='imagens/1-real.jpg' alt='Moeda de 1 class='nota''></li>";
                 echo "</ul>";
             }
         ?>
