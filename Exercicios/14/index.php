@@ -16,11 +16,11 @@
         <h1>Calculadora IMC</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="nome">Nome:</label>
-            <input type="text" name="nome" id="nome" required>
+            <input type="text" name="nome" id="nome" required value="<?= $nome ?>">
             <label for="peso">Peso (kg):</label>
-            <input type="number" id="peso" name="peso" step="0.01" required>
+            <input type="number" id="peso" name="peso" step="0.01" required value="<?= $peso ?>">
             <label for="altura">Altura (m):</label>
-            <input type="number" id="altura" name="altura" step="0.01" required>
+            <input type="number" id="altura" name="altura" step="0.01" required value="<?= $altura ?>">
             <button type="submit">Calcular IMC</button>
         </form>
     </main>
@@ -28,10 +28,11 @@
         <h2>infos</h2>
         <?php 
             if($nome !== null && $peso > 0 && $altura > 0){
-                echo "ok";
+                $imc = $peso / pow($altura, 2);
+                echo $imc;
             }
             else{
-                echo "erro";
+                echo "erro nos valores informados";
             }
         ?>
     </section>
