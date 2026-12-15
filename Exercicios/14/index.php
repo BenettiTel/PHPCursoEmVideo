@@ -16,7 +16,7 @@
         <h1>Calculadora IMC</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="nome">Nome:</label>
-            <input type="text" name="nome" id="nome">
+            <input type="text" name="nome" id="nome" required>
             <label for="peso">Peso (kg):</label>
             <input type="number" id="peso" name="peso" step="0.01" required>
             <label for="altura">Altura (m):</label>
@@ -27,7 +27,7 @@
     <section>
         <h2>infos</h2>
         <?php 
-            if($nome !== null && $peso >= 0 && $altura >= 0){
+            if($nome !== null && $peso > 0 && $altura > 0){
                 echo "ok";
             }
             else{
