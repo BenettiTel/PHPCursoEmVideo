@@ -8,9 +8,9 @@
 </head>
 <body>
     <?php 
-        $nome = $_GET['nome'];
-        $peso = $_GET['peso'];
-        $altura = $_GET['altura'];
+        $nome = $_GET['nome']??null;
+        $peso = $_GET['peso']??0;
+        $altura = $_GET['altura']??0;
     ?>
     <main>
         <h1>Calculadora IMC</h1>
@@ -27,7 +27,12 @@
     <section>
         <h2>infos</h2>
         <?php 
-            echo "$nome, $peso, $altura";
+            if($nome !== null && $peso >= 0 && $altura >= 0){
+                echo "ok";
+            }
+            else{
+                echo "erro";
+            }
         ?>
     </section>
 </body>
