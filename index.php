@@ -91,6 +91,11 @@
             <li><a href="Exercicios/12/index.php">Exercício 12</a></li>
             <li><a href="Exercicios/13/index.php">Exercício 13</a></li>
         </ul>
+
+        <h3>Exercícios à parte</h3>
+        <ul>
+            
+        </ul>
     </section>
     <footer>
         <p>Curso em Vídeo - PHP Renovado</p>
