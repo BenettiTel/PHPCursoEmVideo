@@ -66,22 +66,24 @@
         </button>
     </main>
     <section>
+        <h1>Calculando pagamento</h1>
         <?php
             if($nome !== null || $preco !== 0 || $quant !== 0){
+                $preco *= $quant;
                 if($pagto == 'pix'){
                     $desconto = $preco - ($preco/10);
-                    echo "Total: $desconto";
+                    echo "Total à pagar: $desconto";
                 }
                 elseif($pagto == 'din'){
                     $desconto = $preco - ($preco/20);
-                    echo "Total: $desconto";
+                    echo "Total à pagar: <strong>$desconto</strong>";
                 }
                 elseif($pagto == 'credA'){
-                    echo "Total: $preco";
+                    echo "Total à pagar: <strong>$preco</strong>";
                 }
                 elseif($pagto == 'credP'){
-                    $desconto = $preco + ($preco/100*8);
-                    echo "Total: $desconto";
+                    $acrescimo = $preco + ($preco/100*8);
+                    echo "Total à pagar: <strong>$acrescimo</strong>";
                 }
             }
             else{
