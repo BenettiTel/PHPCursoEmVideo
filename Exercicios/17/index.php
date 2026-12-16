@@ -35,8 +35,8 @@
         <h2 align=center>Resultado</h2>
         <?php
             if($cap >= 1 && $taxa >=1 && $meses >= 1){
-                $montante = $cap*(1+$taxa)**$meses;
-                echo $montante;
+                $montante = $cap*(1+($taxa/100))**$meses;
+                echo number_format($montante, 2, ",", ".");
             }
             else{
                 echo "1 ou mais valores inválidos...";
