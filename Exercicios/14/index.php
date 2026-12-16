@@ -29,7 +29,30 @@
             if($nome !== null && $peso > 0 && $altura > 0){
                 $imc = number_format(($peso / pow($altura, 2)), 2);
                 echo "<h2>Análise IMC:</h2><br>";
-                echo "$nome, seu IMC é de $imc";
+                echo "$nome, seu IMC é de $imc<br>";
+                echo "Classificação:<br>";
+                if($imc < 18.5){
+                    echo "Abaixo do peso";
+                }
+
+                elseif($imc >= 18.5 && $imc <= 24.9){
+                    echo "Peso Adequado";
+                }
+
+                elseif($imc >= 25 && $imc <= 29.9){
+                    echo "Sobrepeso";
+                }
+
+                elseif($imc >= 30 && $imc <= 34.9){
+                    echo "Obesidade I";
+                }
+
+                elseif($imc >= 35 && $imc <= 39.9){
+                    echo "Obesidade II";
+                }
+                elseif($imc >= 40){
+                    echo "Obesidade III";
+                }
             }
             else{
                 echo "erro nos valores informados";
