@@ -72,18 +72,18 @@
                 $preco *= $quant;
                 if($pagto == 'pix'){
                     $desconto = $preco - ($preco/10);
-                    echo "Total à pagar: $desconto";
+                    echo "<p>Total à pagar: <strong>$desconto</strong></p>";
                 }
                 elseif($pagto == 'din'){
                     $desconto = $preco - ($preco/20);
-                    echo "Total à pagar: <strong>$desconto</strong>";
+                    echo "<p>Total à pagar: <strong>$desconto</strong></p>";
                 }
                 elseif($pagto == 'credA'){
-                    echo "Total à pagar: <strong>$preco</strong>";
+                    echo "<p>Total à pagar: <strong>$preco</strong></p>";
                 }
                 elseif($pagto == 'credP'){
                     $acrescimo = $preco + ($preco/100*8);
-                    echo "Total à pagar: <strong>$acrescimo</strong>";
+                    echo "<p>Total à pagar: <strong>$acrescimo</strong></p>";
                 }
             }
             else{
