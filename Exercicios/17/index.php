@@ -19,7 +19,7 @@
             <input type="number" name="cap" id="cap" step="0.01" value="<?= $cap ?>" required>
             
             <label for="taxa">Taxa de juros mensal (<span id="p">0</span>%):</label>
-            <input type="range" name="taxa" id="taxa" min="0" max="100" value="<?= $taxa ?>" oninput="mudaValor()" required>
+            <input type="range" name="taxa" id="taxa" min="0" max="100" value="<?= $taxa ?>" oninput="mudaValor()">
 
             <label for="meses">Quantidade de meses:</label>
             <input type="number" name="meses" id="meses" value="<?= $meses ?>" required>
@@ -45,7 +45,7 @@
     <script>
         mudaValor()
         function mudaValor(){
-            p.innerText = perc.value;
+            p.innerText = taxa.value;
         }
     </script>
 </body>
