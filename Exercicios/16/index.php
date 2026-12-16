@@ -27,15 +27,19 @@
             
             <input type="submit" value="Calcular">
         </form>
+        <br>
+        <button onclick="window.location.href='../../../index.php'">
+            Voltar
+        </button>
     </main>
     <section>
         <?php 
             if($dis > 0 && $consu > 0 && $preco > 0 && $pas >= 1){
                 echo "
-                Distância da viagem: <strong>$dis</strong><br>
-                Consumo de combostível: <strong>" . number_format(($dis/$consu), 2) . " litros</strong><br>
-                Gasto total: <strong>R$ ".($dis/$consu)*$preco."</strong><br>
-                Custo por passageiro: <strong>".(($dis/$consu)*$preco)/$pas."</strong>
+                Distância da viagem: <strong>$dis km</strong><br>
+                Consumo de combostível: <strong>" . number_format(($dis/$consu), 2, ",", ".") . " L</strong><br>
+                Gasto total: <strong>R$ ". number_format((($dis/$consu)*$preco), 2, ",", ".") ."</strong><br>
+                Custo por passageiro: <strong>R$ ".number_format(((($dis/$consu)*$preco)/$pas), 2, ",", ".")."</strong>
                 ";
             }
             else{
