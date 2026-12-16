@@ -18,7 +18,7 @@
         <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
             <label for="nome">Nome do produto:</label>
             <input type="text" name="nome" id="nome" value="<?= $nome ?>" required>
-            <label for="preco">Preço unitário:</label>
+            <label for="preco">Preço unitário (R$):</label>
             <input type="number" name="preco" id="preco" value="<?= $preco ?>" step="any" required>
             <label for="quant">Quantidade:</label>
             <input type="number" name="quant" id="quant" value="<?= $quant ?>" step="any" required>  
@@ -72,18 +72,33 @@
                 $preco *= $quant;
                 if($pagto == 'pix'){
                     $desconto = $preco - ($preco/10);
-                    echo "<p>Total à pagar: <strong>$desconto</strong></p>";
+                    echo "Produto: <strong>$nome</strong><br>
+                    Quantidade: <strong>$quant</strong><br>
+                    Valor unitário: <strong>R$ " . $preco / $quant . "</strong><br>
+                    Valor sem desconto: <strong>R$ $preco</strong><br>
+                    Total à pagar: <strong>R$ $desconto</strong>";
                 }
                 elseif($pagto == 'din'){
                     $desconto = $preco - ($preco/20);
-                    echo "<p>Total à pagar: <strong>$desconto</strong></p>";
+                    echo "Produto: <strong>$nome</strong><br>
+                    Quantidade: <strong>$quant</strong><br>
+                    Valor unitário: <strong>R$ " . $preco / $quant . "</strong><br>
+                    Valor sem desconto: <strong>R$ $preco</strong><br>
+                    Total à pagar: <strong>R$ $desconto</strong>";
                 }
                 elseif($pagto == 'credA'){
-                    echo "<p>Total à pagar: <strong>$preco</strong></p>";
+                    echo "Produto: <strong>$nome</strong><br>
+                    Quantidade: <strong>$quant</strong><br>
+                    Valor unitário: <strong>R$ " . $preco / $quant . "</strong><br>
+                    Total à pagar: <strong>R$ $preco</strong>";
                 }
                 elseif($pagto == 'credP'){
                     $acrescimo = $preco + ($preco/100*8);
-                    echo "<p>Total à pagar: <strong>$acrescimo</strong></p>";
+                    echo "Produto: <strong>$nome</strong><br>
+                    Quantidade: <strong>$quant</strong><br>
+                    Valor unitário: <strong>R$ " . $preco / $quant . "</strong><br>
+                    Valor sem desconto: <strong>R$ $preco</strong><br>
+                    Total à pagar: <strong>R$ $acrescimo</strong>";
                 }
             }
             else{
