@@ -43,6 +43,11 @@
             <input type="number" id="altura" name="altura" step="0.01" required value="<?= $altura ?>">
             <button type="submit">Calcular IMC</button>
         </form>
+
+        <br>
+        <button onclick="window.location.href='../../../index.php'">
+            Voltar
+        </button>
     </main>
     <section>
         <?php

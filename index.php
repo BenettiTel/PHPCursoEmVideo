@@ -95,6 +95,7 @@
         <h3>Exercícios à parte</h3>
         <ul>
             <li><a href="Exercicios/14/index.php">Exercício 14</a></li>
+            <li><a href="Exercicios/15/index.php">Exercício 15</a></li>
         </ul>
     </section>
     <footer>
