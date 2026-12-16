@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercício 14</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        text.abaixo{
+            color: red;
+        }
+        text.adequado{
+            color: green;
+        }
+        text.sobre{
+            color: yellow;
+        }
+        text.obeI{
+            color: red;
+        }
+        text.obeII{
+            color: red;
+        }
+        text.obeIII{
+            color: red;
+        }
+    </style>
 </head>
 <body>
     <?php 
@@ -32,26 +52,26 @@
                 echo "$nome, seu IMC é de $imc<br>";
                 echo "Classificação:<br>";
                 if($imc < 18.5){
-                    echo "Abaixo do peso";
+                    echo "Abaixo do peso, class = 'abaixo'";
                 }
 
                 elseif($imc >= 18.5 && $imc <= 24.9){
-                    echo "Peso Adequado";
+                    echo "Peso Adequado, class = 'adequado'";
                 }
 
                 elseif($imc >= 25 && $imc <= 29.9){
-                    echo "Sobrepeso";
+                    echo "Sobrepeso, class = 'sobre'";
                 }
 
                 elseif($imc >= 30 && $imc <= 34.9){
-                    echo "Obesidade I";
+                    echo "Obesidade I, class = 'obeI'";
                 }
 
                 elseif($imc >= 35 && $imc <= 39.9){
-                    echo "Obesidade II";
+                    echo "Obesidade II, class = 'obeII'";
                 }
                 elseif($imc >= 40){
-                    echo "Obesidade III";
+                    echo "Obesidade III, class = 'obeIII'";
                 }
             }
             else{
