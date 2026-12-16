@@ -57,7 +57,7 @@
                         <td><strong>R$ " . number_format((($dis/$consu)*$preco), 2, ",", ".") . "</strong></td>
                     </tr>
                     <tr>
-                        <td>Custo por passageiro</td>
+                        <td>Custo por passageiro ($pas)</td>
                         <td><strong>R$ " . number_format(((($dis/$consu)*$preco)/$pas), 2, ",", ".") . "</strong></td>
                     </tr>
                 </table>";
