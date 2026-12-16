@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 17</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <?php
+        $cap = $_GET['cap']??0;
+        $taxa = $_GET['taxa']??0;
+        $meses = $_GET['meses']??0;
+    ?>
+    <main>
+        <h1 align=center>Simulador de investimento</h1>
+        <form action="<?=$_SERVER['PHP_SELF']?>" method="get">
+            <label for="cap">Capital Inicial:</label>
+            <input type="number" name="cap" id="cap" step="0.01" value="<?= $cap ?>" required>
+            
+            <label for="taxa">Taxa de juros mensal (%):</label>
+            <input type="range" name="taxa" id="taxa" step="0.01" value="<?= $taxa ?>" required>
+
+            <label for="meses">Quantidade de meses:</label>
+            <input type="number" name="meses" id="meses" value="<?= $meses ?>" required>
+
+            <input type="submit" value="Calcular">
+        </form>
+        <br>
+        <button onclick="window.location.href='../../../index.php'">
+            Voltar
+        </button>
+    </main>
+    <section>
+        <h2 align=center>Resultado</h2>
+        <?php
+            if($cap >= 1 && $taxa >=1 && $meses >= 1){
+                echo "ok";
+            }
+            else{
+                echo "1 ou mais valores inválidos...";
+            }
+        ?>
+    </section>
+</body>
+</html>
