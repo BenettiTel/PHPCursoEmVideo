@@ -25,11 +25,11 @@
         </form>
     </main>
     <section>
-        <h2>infos</h2>
-        <?php 
+        <?php
             if($nome !== null && $peso > 0 && $altura > 0){
-                $imc = $peso / pow($altura, 2);
-                echo $imc;
+                $imc = number_format(($peso / pow($altura, 2)), 2);
+                echo "<h2>Análise IMC:</h2><br>";
+                echo "$nome, seu IMC é de $imc";
             }
             else{
                 echo "erro nos valores informados";
