@@ -8,10 +8,10 @@
 </head>
 <body>
     <?php
-        $nome = $_GET['nome'];
-        $preco = $_GET['preco'];
-        $quant = $_GET['quant'];
-        $pagto = $_GET['pagto'];
+        $nome = $_GET['nome']??null;
+        $preco = $_GET['preco']??0;
+        $quant = $_GET['quant']??0;
+        $pagto = $_GET['pagto']??'pix';
     ?>
     <main>
         <h1>Simulador de compras</h1>
@@ -67,17 +67,25 @@
     </main>
     <section>
         <?php
-            if($pagto == 'pix'){
-                echo "pix";
+            if($nome !== null || $preco !== 0 || $quant !== 0){
+                if($pagto == 'pix'){
+                    $desconto = $preco - ($preco/10);
+                    echo "Total: $desconto";
+                }
+                elseif($pagto == 'din'){
+                    $desconto = $preco - ($preco/20);
+                    echo "Total: $desconto";
+                }
+                elseif($pagto == 'credA'){
+                    echo "Total: $preco";
+                }
+                elseif($pagto == 'credP'){
+                    $desconto = $preco + ($preco/100*8);
+                    echo "Total: $desconto";
+                }
             }
-            elseif($pagto == 'din'){
-                echo "dinheiro";
-            }
-            elseif($pagto == 'credA'){
-                echo "Crédito à vista";
-            }
-            elseif($pagto == 'credP'){
-                echo "Cartão em 3x";
+            else{
+                echo "Erro nos valores informados...";
             }
         ?>
     </section>
