@@ -6,22 +6,22 @@
     <title>Exercício 14</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        text.abaixo{
+        p.abaixo{
             color: red;
         }
-        text.adequado{
+        p.adequado{
             color: green;
         }
-        text.sobre{
+        p.sobre{
             color: yellow;
         }
-        text.obeI{
+        p.obeI{
             color: red;
         }
-        text.obeII{
+        p.obeII{
             color: red;
         }
-        text.obeIII{
+        p.obeIII{
             color: red;
         }
     </style>
@@ -51,27 +51,28 @@
                 echo "<h2>Análise IMC:</h2><br>";
                 echo "$nome, seu IMC é de $imc<br>";
                 echo "Classificação:<br>";
-                if($imc < 18.5){
-                    echo "Abaixo do peso, class = 'abaixo'";
+                if ($imc < 18.5) {
+                    echo "<p class='abaixo'>Abaixo do peso</p>";
                 }
 
-                elseif($imc >= 18.5 && $imc <= 24.9){
-                    echo "Peso Adequado, class = 'adequado'";
+                elseif ($imc < 25) {
+                    echo "<p class='adequado'>Peso Adequado</p>";
                 }
 
-                elseif($imc >= 25 && $imc <= 29.9){
-                    echo "Sobrepeso, class = 'sobre'";
+                elseif ($imc < 30) {
+                    echo "<p class='sobre'>Sobrepeso</p>";
                 }
 
-                elseif($imc >= 30 && $imc <= 34.9){
-                    echo "Obesidade I, class = 'obeI'";
+                elseif ($imc < 35) {
+                    echo "<p class='obeI'>Obesidade I</p>";
                 }
 
-                elseif($imc >= 35 && $imc <= 39.9){
-                    echo "Obesidade II, class = 'obeII'";
+                elseif ($imc < 40) {
+                    echo "<p class='obeII'>Obesidade II</p>";
                 }
-                elseif($imc >= 40){
-                    echo "Obesidade III, class = 'obeIII'";
+
+                else {
+                    echo "<p class='obeIII'>Obesidade III</p>";
                 }
             }
             else{
