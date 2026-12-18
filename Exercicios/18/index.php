@@ -27,7 +27,8 @@
             <input type="number" name="hora" id="hora" <?= $hora ?> required>
             <label for="desconto">Desconto (%): </label>
             <input type="number" name="desconto" id="desconto" step="0.01" <?= $desc ?> required>
-
+            
+            <input type="submit" value="Enviar">
         </form>
         <br>
         <button onclick="window.location.href='../../../index.php'">
