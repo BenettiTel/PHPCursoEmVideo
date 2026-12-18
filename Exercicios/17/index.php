@@ -19,7 +19,7 @@
             <input type="number" name="cap" id="cap" step="0.01" value="<?= $cap ?>" required>
             
             <label for="taxa">Taxa de juros mensal (<span id="p">0</span>%):</label>
-            <input type="range" name="taxa" id="taxa" min="0" max="100" value="<?= $taxa ?>" oninput="mudaValor()">
+            <input type="range" name="taxa" id="taxa" min="1" max="100" value="<?= $taxa ?>" oninput="mudaValor()">
 
             <label for="meses">Quantidade de meses:</label>
             <input type="number" name="meses" id="meses" value="<?= $meses ?>" required>
@@ -44,9 +44,28 @@
                 Montante final: <strong>R$ ".number_format($montante, 2, ",", ".")."</strong><br>
                 Rendimento: <strong>R$ ".number_format(($montante-$cap), 2, ",", ".")."</strong><br>
                 ";
-                for($i=$meses; $i>=1; $i--){
-                    echo $i;
+                
+                echo "
+                    <table>
+                        <tr>
+                            <th>Mês</th>
+                            <th>Montante</th>
+                        </tr>
+                    </table>
+                ";
+
+                for ($i = 1; $i <= $meses; $i++){
+                    $montanteMes = $cap * (1+($taxa/100)) ** $i;
+
+                    echo"
+                        <tr>
+                            <td>$i</td>
+                            <td>R$ ".number_format($montanteMes, 2, ",", ".")."</td>
+                        </tr>
+                    ";
                 }
+
+                echo "</table>";
             }
             else{
                 echo "1 ou mais valores inválidos...";
