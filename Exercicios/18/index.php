@@ -39,7 +39,7 @@
         <h2 align=center>Resultado</h2>
         <hr>
         <?php 
-
+            echo "$clie, $serv, $val, $hora, $desc";
         ?>
     </section>
 </body>
