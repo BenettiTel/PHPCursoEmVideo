@@ -35,13 +35,13 @@
         <h2 align=center>Resultado</h2>
         <?php
             if($cap >= 1 && $taxa >=1 && $meses >= 1){
-                $montante = $cap*(1+$taxa)**$meses;
+                $montante = $cap*(1+($taxa/100))**$meses;
                 echo "
-                Capital inicial: <strong>$cap</strong><br>
+                Capital inicial: <strong>".number_format($cap, 2, ",", ".")."</strong><br>
                 Taxa mensal: <strong>$taxa</strong><br>
                 Período: <strong>$meses</strong><br>
-                Montante final: <strong>$montante</strong><br>
-                Rendimento: <strong>".$montante-$cap."</strong><br>
+                Montante final: <strong>".number_format($montante, 2, ",", ".")."</strong><br>
+                Rendimento: <strong>".number_format(($montante-$cap), 2, ",", ".")."</strong><br>
                 ";
             }
             else{
