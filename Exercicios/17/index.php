@@ -36,7 +36,13 @@
         <?php
             if($cap >= 1 && $taxa >=1 && $meses >= 1){
                 $montante = $cap*(1+$taxa)**$meses;
-                echo $montante;
+                echo "
+                Capital inicial: <strong>$cap</strong><br>
+                Taxa mensal: <strong>$taxa</strong><br>
+                Período: <strong>$meses</strong><br>
+                Montante final: <strong>$montante</strong><br>
+                Rendimento: <strong>".$montante-$cap."</strong><br>
+                ";
             }
             else{
                 echo "1 ou mais valores inválidos...";
