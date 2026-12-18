@@ -12,7 +12,7 @@
         $serv = $_POST['servico']??null;
         $val = $_POST['valor']??0;
         $hora = $_POST['hora']??0;
-        $desc = (($_POST['desconto'])/100)??0;
+        $desc = ($_POST['desconto'])??0;
 
         $id = mt_rand(100000, 999999); 
     ?>
@@ -43,8 +43,8 @@
         <?php
             if($clie !== null && $serv !== null && $val > 0 && $hora >= 1 && $desc >= 1){
                 $valhora = $val*$hora;
-                $descapli = ($hora*$val)/$desc;
-                
+                $descapli = ($hora*$val)/($desc/100);
+
                 echo "
                     <h2>Orçamento Nº: <strong>$id</strong></h2><br>
 
