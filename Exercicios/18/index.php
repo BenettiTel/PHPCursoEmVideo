@@ -18,15 +18,15 @@
         <h1 align=center>Simulador de orçamento</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="post">
             <label for="cliente">Cliente: </label>
-            <input type="text" name="cliente" id="cliente" <?= $clie ?> required>
+            <input type="text" name="cliente" id="cliente" value="<?= $clie ?>" required>
             <label for="servico">Serviço: </label>
-            <input type="text" name="servico" id="servico" <?= $serv ?> required>
-            <label for="valor">Valor por hora: </label>
-            <input type="number" name="valor" id="valor" step="0.01" <?= $val ?> required>
+            <input type="text" name="servico" id="servico" value="<?= $serv ?>" required>
+            <label for="valor">Valor por hora (R$): </label>
+            <input type="number" name="valor" id="valor" step="0.01" value="<?= $val ?>" required>
             <label for="hora">Horas contratadas: </label>
-            <input type="number" name="hora" id="hora" <?= $hora ?> required>
+            <input type="number" name="hora" id="hora" value="<?= $hora ?>" required>
             <label for="desconto">Desconto (%): </label>
-            <input type="number" name="desconto" id="desconto" step="0.01" <?= $desc ?> required>
+            <input type="number" name="desconto" id="desconto" step="0.01" value="<?= $desc ?>" required>
             
             <input type="submit" value="Enviar">
         </form>
