@@ -9,7 +9,7 @@
 <body>
     <?php
         $clie = $_POST['cliente']??null;
-        $serv = $_POST['serviço']??null;
+        $serv = $_POST['servico']??null;
         $val = $_POST['valor']??0;
         $hora = $_POST['hora']??0;
         $desc = (($_POST['desconto'])/100)??0;
