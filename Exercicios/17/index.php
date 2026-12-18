@@ -43,6 +43,9 @@
                 Montante final: <strong>".number_format($montante, 2, ",", ".")."</strong><br>
                 Rendimento: <strong>".number_format(($montante-$cap), 2, ",", ".")."</strong><br>
                 ";
+                for($i=$meses; $i>=1; $i--){
+                    echo $i;
+                }
             }
             else{
                 echo "1 ou mais valores inválidos...";
