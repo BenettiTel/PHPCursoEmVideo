@@ -14,7 +14,7 @@
         $hora = $_POST['hora']??0;
         $desc = ($_POST['desconto'])??0;
 
-        $id = mt_rand(100000, 999999); 
+        $id = random_int(100000, 999999); 
     ?>
     <main>
         <h1 align=center>Simulador de orçamento</h1>
@@ -28,7 +28,7 @@
             <label for="hora">Horas contratadas: </label>
             <input type="number" name="hora" id="hora" value="<?= $hora ?>" required>
             <label for="desconto">Desconto (%): </label>
-            <input type="number" name="desconto" min="1" max="100" id="desconto" step="0.01" value="<?= $desc ?>" required>
+            <input type="number" name="desconto" min="0" max="100" id="desconto" step="0.01" value="<?= $desc ?>" required>
             
             <input type="submit" value="Enviar">
         </form>
@@ -38,27 +38,81 @@
         </button>
     </main>
     <section>
-        <h1 align=center>Resultado</h1>
-        <hr>
         <?php
-            if($clie !== null && $serv !== null && $val > 0 && $hora >= 1 && $desc >= 1){
+            if($clie !== null && $serv !== null && $val > 0 && $hora >= 1 && $desc >= 0){
                 $valhora = $val*$hora;
-                $descapli = ($hora*$val)/($desc/100);
+                $descapli = $valhora * ($desc / 100);
+                $total = $valhora - $descapli;
 
-                echo "
+                /*echo "
                     <h2>Orçamento Nº: <strong>$id</strong></h2><br>
 
                     Cliente: <strong>$clie</strong><br>
                     Serviço: <strong>$serv</strong><br>
-                    Data da emissão: <strong>".date("d/M/Y")."</strong><br>
+                    Data da emissão: <strong>".date("d/m/Y")."</strong><br>
                     Data de validade: <strong>".date("d/m/Y", strtotime("+7 days"))."</strong><br>
                     
                     Horas contratadas: <strong>$hora</strong><br>
                     Valor (R$/h): <strong>$val</strong><br>
 
                     Subtotal: <strong>R$ ".number_format($valhora, 2, ",", ".")."</strong><br>
-                    Desconto: <strong> R$".number_format($descapli, 2, ",", ".")."</strong><br>
-                    Total: <strong>R$ ".$valhora - $descapli."</strong>
+                    Desconto: <strong>R$ ".number_format($descapli, 2, ",", ".")."</strong><br>
+                    Total: <strong>R$ " . number_format($total, 2, ",", ".") . "</strong>
+                ";*/
+
+                echo"
+                    <table>
+                        <tr>
+                            <th>Orçamento Nº</th>
+                            <th>$id</th>
+
+                        </tr>
+
+                        <tr>
+                            <td>Cliente</td>
+                            <td><strong>$clie</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Serviço</td>
+                            <td><strong>$serv</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Data de emissão</td>
+                            <td><strong>".date("d/m/Y")."</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Data de validade</td>
+                            <td><strong>".date("d/m/Y", strtotime("+7 days"))."</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Horas contratadas</td>
+                            <td><strong>$hora</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Valor (R$/h)</td>
+                            <td><strong>$val</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Subtotal</td>
+                            <td><strong>R$ ".number_format($valhora, 2, ",", ".")."</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Desconto</td>
+                            <td><strong>R$ ".number_format($descapli, 2, ",", ".")."</strong></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Total</td>
+                            <td><strong>R$ " . number_format($total, 2, ",", ".") . "</strong></td>
+                        </tr>
+                    </table>
                 ";
             }
         ?>
