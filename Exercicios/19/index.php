@@ -39,22 +39,25 @@
             Voltar
         </button>
     </main>
-    <?php 
-        if($taxa >= 0 && $taxa <= 100 && $parcelas > 0 && $valor > 0){
-            echo"
-            <section>
-                ok
-            </section>
-            ";
-        }
-        else{
-            echo"
-            <section>
-                erro
-            </section>
-            ";
-        }
-    ?>
+    <section>
+        <?php 
+            if($taxa >= 0 && $taxa <= 100 && $parcelas > 0 && $valor > 0){
+                echo"
+                    <h1>SIMULAÇÃO DE FINANCIAMENTO</h1><br>
+                    <strong>Valor Financiado: </strong>".number_format($valor, 2, ",", ".")."<br>
+                    <strong>Taxa mensal: </strong>".$taxa."%<br>
+                    <strong>Quantidade de parcelas: </strong>$parcelas<br>
+                    <strong>Valor de cada parcela: </strong><br>
+                    <strong>Total pago: </strong><br>
+                    <strong>Total de juros: </strong><br>
+                ";
+            }
+            else{
+                echo"Informe valores válidos!";
+            }
+        ?>
+    </section>
+    <script>
         mudaValor();
 
         function mudaValor() {
