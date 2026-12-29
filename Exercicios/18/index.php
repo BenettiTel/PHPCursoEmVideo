@@ -36,9 +36,7 @@
                 </span>
             </label>
 
-            <input type="range" name="desconto" id="desconto"
-                step="0.1" min="0" max="100"
-                value="<?= $desc ?>" oninput="mudaValor()">
+            <input type="range" name="desconto" id="desconto" step="0.1" min="0" max="100" value="<?= $desc ?>" oninput="mudaValor()">
             
             <input type="submit" value="Enviar">
         </form>

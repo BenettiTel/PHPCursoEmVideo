@@ -99,6 +99,8 @@
             <li><a href="Exercicios/16/index.php">Exercício 16</a></li>
             <li><a href="Exercicios/17/index.php">Exercício 17</a></li>
             <li><a href="Exercicios/18/index.php">Exercício 18</a></li>
+            <li><a href="Exercicios/19/index.php">Exercício 19</a></li>
+            <li><a href="Exercicios/20/index.php">Exercício 20</a></li>
         </ul>
     </section>
     <footer>
