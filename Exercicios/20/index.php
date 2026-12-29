@@ -8,13 +8,29 @@
 </head>
 <body>
     <?php 
-    
+        $produto = $_POST['produto']??null;
+        $estoque = $_POST['estoque']??0;
+        $preco = $_POST['preco']??0;
+        $movi = $_POST['movi']??'saida';
     ?>
 
     <main>
         <h1 align=center>Controle de estoque</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="post">
+            <label for="produto">Produto:</label>
+            <input type="text" name="produto" id="produto" value="<?= $produto ?>" required>
 
+            <label for="estoque">Estoque inicial:</label>
+            <input type="number" name="estoque" id="estoque" step="1" min=0 value="<?= $estoque ?>" required>
+
+            <label for="preco">Preço unitário:</label>
+            <input type="number" name="preco" id="preco" step="0.01" value="<?= $preco ?>" required>
+
+            <label for="movi">Movimentação: </label>
+            <input type="radio" name="movi" id="saida" value="Saída" checked>
+            <input type="radio" name="movi" id="entrada" value="Entrada">
+
+            <input type="submit" value="Enviar">
         </form>
 
         <br>
@@ -22,8 +38,10 @@
             Voltar
         </button>
     </main>
+
     <section>
         <?php
+            echo $movi;
         ?>
     </section>
 </body>
