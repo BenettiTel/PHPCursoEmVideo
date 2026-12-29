@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercício 20</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        label.movi{
+            color: red;
+        }
+    </style>
 </head>
 <body>
     <?php 
@@ -28,7 +33,9 @@
 
             <label for="movi">Movimentação: </label>
             <input type="radio" name="movi" id="saida" value="Saída" checked>
+            <label for="saida" class=movi>Saída</label>
             <input type="radio" name="movi" id="entrada" value="Entrada">
+            <label for="entrada" class=movi>Entrada</label>
 
             <input type="submit" value="Enviar">
         </form>
