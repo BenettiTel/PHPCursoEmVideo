@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercício 19</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <?php 
@@ -29,6 +30,8 @@
 
             <label for="parcelas">Parcelas:</label>
             <input type="number" name="parcelas" id="parcelas" min="1" value="">
+
+            <input type="submit" value="Calcular">
         </form>
 
         <br>
