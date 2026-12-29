@@ -8,16 +8,16 @@
 </head>
 <body>
     <?php 
-        $taxa = $_POST['taxa'];
-        $parcelas = $_POST['paarcelas'];
-        $valor = $_POST['valor'];
+        $taxa = $_POST['taxa']??0;
+        $parcelas = $_POST['parcelas']??0;
+        $valor = $_POST['valor']??0;
     ?>
 
     <main>
         <h1 align=center>Simulador de financiamento</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="post">
             <label for="valor">Valor financiado:</label>
-            <input type="number" name="valor" id="valor" step="0.01" required value="">
+            <input type="number" name="valor" id="valor" step="0.01" required value="<?= $valor ?>">
 
             <label for="taxa">
                 Taxa mensal (<span id="p">0</span>%):
@@ -26,10 +26,10 @@
                     <button type="button" class="btn-taxa" onclick="alterarTaxa(0.1)">+</button>
                 </span>
             </label>
-            <input type="range" name="taxa" id="taxa" step="0.1" min="0" max="100" oninput="mudaValor()">
+            <input type="range" name="taxa" id="taxa" step="0.1" min="0" max="100" value="<?= $taxa ?>" oninput="mudaValor()">
 
             <label for="parcelas">Parcelas:</label>
-            <input type="number" name="parcelas" id="parcelas" min="1" value="">
+            <input type="number" name="parcelas" id="parcelas" min="1" value="<?= $parcelas ?>">
 
             <input type="submit" value="Calcular">
         </form>
@@ -39,12 +39,22 @@
             Voltar
         </button>
     </main>
-    <section>
-        <?php 
-            echo "$taxa, $parcelas, $valor";
-        ?>
-    </section>
-    <script>
+    <?php 
+        if($taxa >= 0 && $taxa <= 100 && $parcelas > 0 && $valor > 0){
+            echo"
+            <section>
+                ok
+            </section>
+            ";
+        }
+        else{
+            echo"
+            <section>
+                erro
+            </section>
+            ";
+        }
+    ?>
         mudaValor();
 
         function mudaValor() {
