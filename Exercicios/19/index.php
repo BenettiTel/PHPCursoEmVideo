@@ -48,13 +48,13 @@
         mudaValor();
 
         function mudaValor() {
-            document.getElementById("p").innerText = desconto.value;
+            document.getElementById("p").innerText = taxa.value;
         }
 
         function alterarTaxa(valor) {
-            let desconto = document.getElementById("desconto");
+            let taxa = document.getElementById("taxa");
 
-            desconto.value = Math.round((Number(desconto.value) + valor) * 10) / 10;
+            taxa.value = Math.round((Number(taxa.value) + valor) * 10) / 10;
 
             mudaValor();
         }
