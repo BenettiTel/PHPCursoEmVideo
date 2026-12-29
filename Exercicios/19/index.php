@@ -42,12 +42,13 @@
     <section>
         <?php 
             if($taxa >= 0 && $taxa <= 100 && $parcelas > 0 && $valor > 0){
+                $price=($valor*($taxa/100)*(1+($taxa/100))**$parcelas)/((1+($taxa/100)**$parcelas)-1);
                 echo"
                     <h1>SIMULAÇÃO DE FINANCIAMENTO</h1><br>
                     <strong>Valor Financiado: </strong>".number_format($valor, 2, ",", ".")."<br>
                     <strong>Taxa mensal: </strong>".$taxa."%<br>
                     <strong>Quantidade de parcelas: </strong>$parcelas<br>
-                    <strong>Valor de cada parcela: </strong><br>
+                    <strong>Valor de cada parcela: </strong>$price<br>
                     <strong>Total pago: </strong><br>
                     <strong>Total de juros: </strong><br>
                 ";
