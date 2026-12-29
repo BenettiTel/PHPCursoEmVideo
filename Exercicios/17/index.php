@@ -18,8 +18,15 @@
             <label for="cap">Capital Inicial:</label>
             <input type="number" name="cap" id="cap" step="0.01" value="<?= $cap ?>" required>
             
-            <label for="taxa">Taxa de juros mensal (<span id="p">0</span>%):</label>
-            <input type="range" name="taxa" id="taxa" min="1" max="100" value="<?= $taxa ?>" oninput="mudaValor()">
+            <label for="taxa">Taxa de juros mensal (<span id="p">0</span>%):
+                <span>
+                <button type="button" class="btn-taxa" onclick="alterarTaxa(-0.1)">-</button>
+                <button type="button" class="btn-taxa" onclick="alterarTaxa(0.1)">+</button>
+                </span>
+            </label>
+            
+            <input type="range" name="taxa" id="taxa" step="0.1" min="0" max="100" value="<?= $taxa ?>" oninput="mudaValor()">
+
 
             <label for="meses">Quantidade de meses:</label>
             <input type="number" name="meses" id="meses" value="<?= $meses ?>" required>
@@ -35,7 +42,7 @@
         <h2 align=center>Resultado</h2>
         <hr>
         <?php
-            if($cap >= 1 && $taxa >=1 && $meses >= 1){
+            if($cap >= 1 && $taxa >=0 && $meses >= 1){
                 $montante = $cap*(1+($taxa/100))**$meses;
                 echo "
                 Capital inicial: <strong>R$ ".number_format($cap, 2, ",", ".")."</strong><br>
@@ -51,7 +58,6 @@
                             <th>Mês</th>
                             <th>Montante</th>
                         </tr>
-                    </table>
                 ";
 
                 for ($i = 1; $i <= $meses; $i++){
@@ -73,9 +79,18 @@
         ?>
     </section>
     <script>
-        mudaValor()
-        function mudaValor(){
-            p.innerText = taxa.value;
+        mudaValor();
+
+        function mudaValor() {
+            document.getElementById("p").innerText = taxa.value;
+        }
+
+        function alterarTaxa(valor) {
+            let taxa = document.getElementById("taxa");
+
+            taxa.value = Math.round((Number(taxa.value) + valor) * 10) / 10;
+
+            mudaValor();
         }
     </script>
 </body>

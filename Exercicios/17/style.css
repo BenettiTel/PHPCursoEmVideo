@@ -228,3 +228,12 @@ input[type=radio] + label, input[type=checkbox] + label {
     font-size: 1em;
     background-color: rgba(0, 0, 0, 0);
 }
+
+button.btn-taxa {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    font-size: 1em;
+    text-align: center;
+    border-radius: 10px;
+}
