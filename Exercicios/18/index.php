@@ -27,8 +27,18 @@
             <input type="number" name="valor" id="valor" step="0.01" value="<?= $val ?>" required>
             <label for="hora">Horas contratadas: </label>
             <input type="number" name="hora" id="hora" value="<?= $hora ?>" required>
-            <label for="desconto">Desconto (%): </label>
-            <input type="number" name="desconto" min="0" max="100" id="desconto" step="0.01" value="<?= $desc ?>" required>
+
+            <label for="desconto">
+                Desconto (<span id="p">0</span>%):
+                <span>
+                    <button type="button" class="btn-taxa" onclick="alterarTaxa(-0.1)">-</button>
+                    <button type="button" class="btn-taxa" onclick="alterarTaxa(0.1)">+</button>
+                </span>
+            </label>
+
+            <input type="range" name="desconto" id="desconto"
+                step="0.1" min="0" max="100"
+                value="<?= $desc ?>" oninput="mudaValor()">
             
             <input type="submit" value="Enviar">
         </form>
@@ -39,7 +49,7 @@
     </main>
     <section>
         <?php
-            if($clie !== null && $serv !== null && $val > 0 && $hora >= 1 && $desc >= 0){
+            if(trim($clie) !== null && trim($serv) !== null && $val > 0 && $hora >= 1 && $desc >= 0 && $desc <= 100){
                 $valhora = $val*$hora;
                 $descapli = $valhora * ($desc / 100);
                 $total = $valhora - $descapli;
@@ -95,7 +105,7 @@
                         
                         <tr>
                             <td>Valor (R$/h)</td>
-                            <td><strong>$val</strong></td>
+                            <td><strong>" . number_format($val, 2, ",", ".") . "</strong></td>
                         </tr>
                         
                         <tr>
@@ -117,5 +127,20 @@
             }
         ?>
     </section>
+    <script>
+        mudaValor();
+
+        function mudaValor() {
+            document.getElementById("p").innerText = desconto.value;
+        }
+
+        function alterarTaxa(valor) {
+            let desconto = document.getElementById("desconto");
+
+            desconto.value = Math.round((Number(desconto.value) + valor) * 10) / 10;
+
+            mudaValor();
+        }
+    </script>
 </body>
 </html>
