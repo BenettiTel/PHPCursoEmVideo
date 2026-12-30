@@ -13,17 +13,18 @@
 </head>
 <body>
     <?php 
-        $produto = $_POST['produto']??null;
+        $nome = $_POST['nome']??null;
         $estoque = $_POST['estoque']??0;
         $preco = $_POST['preco']??0;
         $movi = $_POST['movi']??'saida';
+        $quant = $_POST['quant']??0;
     ?>
 
     <main>
         <h1 align=center>Controle de estoque</h1>
         <form action="<?=$_SERVER['PHP_SELF']?>" method="post">
-            <label for="produto">Produto:</label>
-            <input type="text" name="produto" id="produto" value="<?= $produto ?>" required>
+            <label for="nome">Nome do produto:</label>
+            <input type="text" name="nome" id="nome" value="<?= $nome ?>" required>
 
             <label for="estoque">Estoque inicial:</label>
             <input type="number" name="estoque" id="estoque" step="1" min=0 value="<?= $estoque ?>" required>
@@ -37,6 +38,9 @@
             <input type="radio" name="movi" id="entrada" value="Entrada">
             <label for="entrada" class=movi>Entrada</label>
 
+            <label for="estoque">Quantidade movimentada:</label>
+            <input type="number" name="quant" id="quant" step="1" min=1 value="<?= $quant ?>" required>
+
             <input type="submit" value="Enviar">
         </form>
 
@@ -48,12 +52,17 @@
 
     <section>
         <?php
-            if(trim($produto)!==null && $estoque >= 0 && $preco > 0){
+            if(trim($nome)!==null && $estoque >= 0 && $preco > 0){
+                $produto = [
+                    "nome" => $nome,
+                    "estoque" => $estoque,
+                    "preco" => $preco,
+                ];
                 if($movi == "saida"){
-                    
+                    echo "$produto, $quant, $movi";
                 }
                 else{
-                    
+                    echo "$produto, $quant, $movi";
                 }
             }
             else{
