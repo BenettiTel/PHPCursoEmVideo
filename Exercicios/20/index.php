@@ -5,11 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercício 20</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        label.movi{
-            color: red;
-        }
-    </style>
 </head>
 <body>
     <?php 
@@ -60,12 +55,12 @@
                     "preco" => $preco,
                 ];
 
-                if($movi == "saida"){
+                if($movi == "Saída"){
                     $estoqueAtua = ($produto["estoque"]) - $quant;
                     echo "
                         <table>
                             <tr>
-                                <th>CONTROLE DE ESTOQUE</th>
+                                <th colspan='2'>CONTROLE DE ESTOQUE</th>
                             </tr>
 
                             <tr>
@@ -90,23 +85,54 @@
 
                             <tr>
                                 <td>Preço Unitário</td>
-                                <td><strong>".$produto["preco"]."</strong></td>
+                                <td><strong>R$ ".number_format($produto["preco"], 2, ",", ".")."</strong></td>
                             </tr>
 
                             <tr>
                                 <td>Valor do estoque</td>
-                                <td><strong>".($produto["preco"] * $estoqueAtua)."</strong></td>
+                                <td><strong>R$ ".number_format(($produto["preco"] * $estoqueAtua), 2, ",", ".")."</strong></td>
                             </tr>
                         </table>
                     ";
                 }
-                else{
+                elseif($movi == "Entrada"){
+                    $estoqueAtua = ($produto["estoque"]) + $quant;
                     echo "
-                        nome: ".$produto["nome"]."<br>
-                        estoque: ".$produto["estoque"]."<br>
-                        preco: ".$produto["preco"]."<br>
-                        movimentação: $movi<br>
-                        quantidade movimentada: $quant<br>
+                        <table>
+                            <tr>
+                                <th colspan='2'>CONTROLE DE ESTOQUE</th>
+                            </tr>
+
+                            <tr>
+                                <td>Produto</td>
+                                <td><strong>".$produto["nome"]."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Estoque Inicial</td>
+                                <td><strong>".$produto["estoque"]."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Movimentação</td>
+                                <td><strong>$movi</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Estoque atualizado</td>
+                                <td><strong>".$estoqueAtua."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Preço Unitário</td>
+                                <td><strong>R$ ".number_format($produto["preco"], 2, ",", ".")."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Valor do estoque</td>
+                                <td><strong>R$ ".number_format(($produto["preco"] * $estoqueAtua), 2, ",", ".")."</strong></td>
+                            </tr>
+                        </table>
                     ";
                 }
             }
