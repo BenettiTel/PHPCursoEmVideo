@@ -59,10 +59,22 @@
                     "preco" => $preco,
                 ];
                 if($movi == "saida"){
-                    echo "$produto, $quant, $movi";
+                    echo "
+                        nome: ".$produto["nome"]."<br>
+                        estoque: ".$produto["estoque"]."<br>
+                        preco: ".$produto["preco"]."<br>
+                        movimentação: $movi<br>
+                        quantidade movimentada: $quant<br>
+                    ";
                 }
                 else{
-                    echo "$produto, $quant, $movi";
+                    echo "
+                        nome: ".$produto["nome"]."<br>
+                        estoque: ".$produto["estoque"]."<br>
+                        preco: ".$produto["preco"]."<br>
+                        movimentação: $movi<br>
+                        quantidade movimentada: $quant<br>
+                    ";
                 }
             }
             else{
