@@ -48,7 +48,17 @@
 
     <section>
         <?php
-            echo $movi;
+            if(trim($produto)!==null && $estoque >= 0 && $preco > 0){
+                if($movi == "saida"){
+                    echo "$produto, $estoque, $preco, $movi";
+                }
+                elseif($movi == "entrada"){
+                    echo "$produto, $estoque, $preco, $movi";
+                }
+            }
+            else{
+                echo "Dados inválidos";
+            }
         ?>
     </section>
 </body>
