@@ -51,6 +51,7 @@
     </main>
 
     <section>
+        <h2 align=center>Controle de estoque</h2>
         <?php
             if(trim($nome)!==null && $estoque >= 0 && $preco > 0){
                 $produto = [
@@ -58,13 +59,45 @@
                     "estoque" => $estoque,
                     "preco" => $preco,
                 ];
+
                 if($movi == "saida"){
+                    $estoqueAtua = ($produto["estoque"]) - $quant;
                     echo "
-                        nome: ".$produto["nome"]."<br>
-                        estoque: ".$produto["estoque"]."<br>
-                        preco: ".$produto["preco"]."<br>
-                        movimentação: $movi<br>
-                        quantidade movimentada: $quant<br>
+                        <table>
+                            <tr>
+                                <th>CONTROLE DE ESTOQUE</th>
+                            </tr>
+
+                            <tr>
+                                <td>Produto</td>
+                                <td><strong>".$produto["nome"]."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Estoque Inicial</td>
+                                <td><strong>".$produto["estoque"]."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Movimentação</td>
+                                <td><strong>$movi</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Estoque atualizado</td>
+                                <td><strong>".$estoqueAtua."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Preço Unitário</td>
+                                <td><strong>".$produto["preco"]."</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Valor do estoque</td>
+                                <td><strong>".($produto["preco"] * $estoqueAtua)."</strong></td>
+                            </tr>
+                        </table>
                     ";
                 }
                 else{
